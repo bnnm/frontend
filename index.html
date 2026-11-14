@@ -76,9 +76,26 @@
         <template id="tpl-path-exts">
             <div class="info-extensions">
                 <h2>Extensions in sets</h2>
-                <label><input id="exts-multi" type="checkbox"/>Multiselect</label>
+
+                <span class="exts-filters-radios">
+                    <label><input type="radio" name="exts-matching" value="include" checked>Include</label>
+                    <label><input type="radio" name="exts-matching" value="exclude" id="exts-matching-exclude">Exclude</label>
+                </span>
+                <!--
                 <label><input id="exts-exclude" type="checkbox"/>Exclude</label>
-                <input type="submit" value="Filter"/>
+                -->
+
+                <span class="exts-filters-checks">
+                    <label><input id="exts-selection-multiple" type="checkbox"/>Multi-selection</label>
+                </span>
+
+                <input type="submit" value="Apply selected tags" data-tags-filter/>
+                <!--
+                <span class="exts-buttons">
+                    <label><input type="radio" name="exts-selection" value="single" checked>Single</label>
+                    <label><input type="radio" name="exts-selection" value="multiple" id="exts-selection-multiple">Multiple</label>
+                </span>
+                -->
             </div>
         </template>
 

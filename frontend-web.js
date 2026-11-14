@@ -59,7 +59,7 @@ function Web(cfg, db, pt) {
 
         enable_effects(event.target);
 
-        let $exts_exclude = $_id('exts-exclude');
+        let $exts_exclude = $_id('exts-matching-exclude');
         console.log($exts_exclude);
         if ($exts_exclude) {
             toggle_tag_filter(event.target, $exts_exclude.checked)
@@ -70,7 +70,7 @@ function Web(cfg, db, pt) {
         update_browser_url();
 
         // prevent submit when multiexts is checked (uses button)
-        let $exts_multi = $_id('exts-multi');
+        let $exts_multi = $_id('exts-selection-multiple');
         if ($exts_multi && $exts_multi.checked) {
             return;
         }
@@ -79,6 +79,12 @@ function Web(cfg, db, pt) {
 
         //TODO: dispatchEvent (no validation), onclick, requestSubmit (no safari)
         //$form.submit();
+    });
+
+    $main.addEventListener('click', (event) => {
+        if (!event.target.matches('[data-tags-filter]'))
+            return;
+        submit();
     });
 
     // middle click
@@ -233,12 +239,7 @@ function Web(cfg, db, pt) {
                 $fnoexts.value = _remove_exts($fnoexts.value, ext);
             }
         }
-/*
-        let noext = ds.noext;
-        if (noext !== undefined) {
-            $fnoexts.value = _toggle_exts($fnoexts.value, noext)
-        }
-*/
+
         let sort = ds.sort;
         if (sort !== undefined) {
             if (sort === $fsort.value)

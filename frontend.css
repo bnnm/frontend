@@ -158,6 +158,27 @@ a:visited { color: #551A8B; }
 .info-extensions .ext-bin { color: blueviolet; }
 .info-extensions .info-section::before { content:'🗎'; padding-right: 0.5em; }
 
+.exts-filters-radios { display: inline-flex; }
+.exts-filters-radios label { padding: 1px 3px; border: 1px solid #ccc; cursor: pointer; }
+.exts-filters-radios input { display: none; }
+.exts-filters-radios label:has(input:checked) { background: #999; color: #fafafa; }
+.exts-filters-radios label:first-child { border-radius: 5px 0 0 4px; }
+.exts-filters-radios label:last-child { margin-left: -1px; }
+
+.exts-filters-checks label { vertical-align: middle; display: inline-flex; gap: 4px; cursor: pointer; margin: 0 10px; }
+.exts-filters-checks input {
+    position: relative; appearance: none; width: 36px; height: 20px; margin: 0;
+    border-radius: 20px; background: #ccc; cursor: pointer;
+    transition: background .2s;
+}
+.exts-filters-checks input::before {
+    content: ""; position: absolute; width: 16px; height: 16px; top: 2px; left: 2px;
+    border-radius: 50%; background: white;
+    transition: transform .2s;
+}
+.exts-filters-checks input:checked { background: #666; }
+.exts-filters-checks input:checked::before { transform: translateX(16px); }
+
 .filelist {
     position: fixed; width: 100vx; height: 100vh; top: 0; left: 0; right: 0; bottom: 0;
     background-color: rgba(0,0,0,0.25);
