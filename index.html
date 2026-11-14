@@ -57,17 +57,21 @@
     </section>
 
     <div class="tpl">
-        <div id="tpl-results-recent" class="results">
-            <a href="">#</a>
-            <b>Recently added &amp; updated</b>
-            <a class="rss" href="rss.xml">rss</a>
-        </div>
+        <template id="tpl-results-recent">
+            <div class="results">
+                <a href="">#</a>
+                <b>Recently added &amp; updated</b>
+                <a class="rss" href="rss.xml">rss</a>
+            </div>
+        </template>
 
-        <div id="tpl-results-search" class="results">
-            <a href="">#</a>
-            <span class="text"></span> results
-            <span class="sort-date" data-sort="date"></span>
-        </div>
+        <template id="tpl-results-search">
+            <div class="results">
+                <a href="">#</a>
+                <span class="text"></span> results
+                <span class="sort-date" data-sort="date"></span>
+            </div>
+        </template>
 
         <template id="tpl-path-exts">
             <div class="info-extensions">
@@ -79,104 +83,163 @@
         </template>
 
 
-        <div id="tpl-exts-section">
-            <h2 class="info-section"></h2>
-        </div>
-        <span id="tpl-ext" class="ext tag" data-ext=""></span>
-        <div id="tpl-exts" class="extensions">
-            Current extensions:
-        </div>
-
-        <div id="tpl-systems" class="systems">
-            System:
-        </div>
-        <span id="tpl-system" class="sitetag tag" data-site=""></span>
-
-        <h2 id="tpl-separator" class="separator">
-            <span class="text"></span>
-            <hr>
-        </h2>
-
-        <div id="tpl-urls" class="urls">
-        </div>
-
-        <div id="tpl-url" class="url">
-            <a href=""></a>
-            <span class="set-line">
-                <span class="sitetag tag" data-site=""></span>
-            
-                <small class="info"></small>
-                <small class="date"></small>
-                <span class="showset tag" data-set="" title="show details">···</span>
-            </span>
-        </div>
-
-        <div id="tpl-pagination" class="pagination">
-        </div>
-
-        <a id="tpl-page-number" data-page=""></a>
-        <a id="tpl-page-prev" class="page-prev" data-page="">prev</a>
-        <a id="tpl-page-next" class="page-next" data-page="">next</a>
-        <span id="tpl-page-more">...</span>
-
-        <div id="tpl-filelist" class="filelist hide-date hide-crc">
-        </div>
-
-        <div id="tpl-filelist-main" class="filelist-main">
-            <div class="filelist-back">
-                Back
+        <template id="tpl-exts-section">
+            <div>
+                <h2 class="info-section"></h2>
             </div>
-            <p>
-                Details for <a href=""></a> <small class="info"></small> <small class="date"></small>
-            </p>
-        </div>
+        </template>
+        <template id="tpl-ext">
+            <span class="ext tag" data-ext=""></span>
+        </template>
+        <template id="tpl-exts">
+            <div class="extensions">
+                Current extensions:
+            </div>
+        </template>
 
-        <div id="tpl-filelist-info" class="filelist-info">
-            <p>
-                <span>
-                    Type: <span class="types"></span>
+        <template id="tpl-exts">
+            <div class="extensions">
+                Current extensions:
+            </div>
+        </template>
+
+        <template id="tpl-systems">
+            <div class="systems">
+                System:
+            </div>
+        </template>
+
+        <template id="tpl-system">
+            <span class="sitetag tag" data-site=""></span>
+        </template>
+
+        <template id="tpl-separator">
+            <h2 class="separator">
+                <span class="text"></span>
+                <hr>
+            </h2>
+        </template>
+
+        <template id="tpl-urls">
+            <div class="urls">
+            </div>
+        </template>
+
+        <template id="tpl-url">
+            <div class="url">
+                <a href=""></a>
+                <span class="set-line">
+                    <span class="sitetag tag" data-site=""></span>
+
+                    <small class="info"></small>
+                    <small class="date"></small>
+                    <span class="showset tag" data-set="" title="show details">···</span>
                 </span>
-                /
-                <span class="togglables">
-                    Extensions: <span class="extensions"></span>
-                </span>
-                /
-                <span class="togglables">
-                    Info:
-                    <span class="tag toggle-size selected">size</span>
-                    <span class="tag toggle-date">date</span>
-                    <span class="tag toggle-crc">crc</span>
-                </span>
-            </p>
-            <p class="filelist-fixable hidden">
-                This set does not follow our community standards detailed in the <a href="ripping-guidelines.html" target="_blank">ripping guidelines</a>.
-                <br/><br/>
-                To correct this, please upload an improved set as <i>(set-name)[fixed].7z</i>.
-            </p>
-            <p>
-                <span class="total"></span> files contained in this set:
-            </p>
-            <ul></ul>
-        </div>
+            </div>
+        </template>
 
-        <li id="tpl-filelist-item" class="filelist-item">
-            <span class="dir"></span>
-            <span class="name"></span>
-            <small class="size"></small>
-            <small class="date"></small>
-            <small class="crc"></small>
-        </li>
-        <span id="tpl-filelist-ext" class="tag toggle-ext selected" data-fileext=""></span>
-        <span id="tpl-filelist-type" class="type"></span>
-        <div id="tpl-filelist-error" class="error">
-            Couldn't load list, try again a later/report :(
-        </div>
+        <template id="tpl-pagination">
+            <div class="pagination">
+            </div>
+        </template>
 
-        <div id="tpl-loading" class="loader"></div>
+        <template id="tpl-page-number">
+            <a data-page=""></a>
+        </template>
 
-        <span id="tpl-ext" class="filext tag" data-ext=""></span>
+        <template id="tpl-page-prev">
+            <a class="page-prev" data-page="">prev</a>
+        </template>
 
-        <h2 id="tpl-error-text" class="process-error"></h2>
+        <template id="tpl-page-next">
+            <a class="page-next" data-page="">next</a>
+        </template>
+
+        <template id="tpl-page-more">
+            <span>...</span>
+        </template>
+
+        <template id="tpl-filelist">
+            <div class="filelist hide-date hide-crc">
+            </div>
+        </template>
+
+        <template id="tpl-filelist-main">
+            <div class="filelist-main">
+                <div class="filelist-back">
+                    Back
+                </div>
+                <p>
+                    Details for <a href=""></a> <small class="info"></small> <small class="date"></small>
+                </p>
+            </div>
+        </template>
+
+        <template id="tpl-filelist-info">
+            <div class="filelist-info">
+                <p>
+                    <span>
+                        Type: <span class="types"></span>
+                    </span>
+                    /
+                    <span class="togglables">
+                        Extensions: <span class="extensions"></span>
+                    </span>
+                    /
+                    <span class="togglables">
+                        Info:
+                        <span class="tag toggle-size selected">size</span>
+                        <span class="tag toggle-date">date</span>
+                        <span class="tag toggle-crc">crc</span>
+                    </span>
+                </p>
+                <p class="filelist-fixable hidden">
+                    This set does not follow our community standards detailed in the <a href="ripping-guidelines.html" target="_blank">ripping guidelines</a>.
+                    <br/><br/>
+                    To correct this, please upload an improved set as <i>(set-name)[fixed].7z</i>.
+                </p>
+                <p>
+                    <span class="total"></span> files contained in this set:
+                </p>
+                <ul></ul>
+            </div>
+        </template>
+
+        <template id="tpl-filelist-item">
+            <li class="filelist-item">
+                <span class="dir"></span>
+                <span class="name"></span>
+                <small class="size"></small>
+                <small class="date"></small>
+                <small class="crc"></small>
+            </li>
+        </template>
+
+        <template id="tpl-filelist-ext">
+            <span class="tag toggle-ext selected" data-fileext=""></span>
+        </template>
+
+        <template id="tpl-filelist-type">
+            <span class="type"></span>
+        </template>
+
+        <template id="tpl-filelist-error">
+            <div class="error">
+                Couldn't load list, try again a later/report :(
+            </div>
+        </template>
+
+        <template id="tpl-loading">
+            <div class="loader"></div>
+        </template>
+
+        <template id="tpl-ext">
+            <span class="filext tag" data-ext=""></span>
+        </template>
+
+        <template id="tpl-error-text">
+            <h2 class="process-error"></h2>
+        </template>
     </div>
 
     <noscript>
