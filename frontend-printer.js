@@ -25,6 +25,7 @@ function Templates() {
     this.exts = $_id('tpl-exts');
     this.exts_section = $_id('tpl-exts-section');
     this.ext = $_id('tpl-ext');
+    this.noext = $_id('tpl-noext');
     this.filelist = $_id('tpl-filelist');
     this.filelist_main = $_id('tpl-filelist-main');
     this.filelist_info = $_id('tpl-filelist-info');
@@ -49,6 +50,7 @@ function Printer(cfg, db) {
     let $fsite = $form['site'];
     let $fpage = $form['page'];
     let $fexts = $form['exts'];
+    let $fnoexts = $form['noexts'];
 
     const tpl = new Templates();
     
@@ -131,8 +133,9 @@ function Printer(cfg, db) {
         fill_systems($systems, sites);
         $content.appendChild($systems);
 
-        if ($fexts.value) {
-            fill_exts($exts);
+        if ($fexts.value || $fnoexts.value) {
+            fill_exts($exts, $fexts.value, false);
+            fill_exts($exts, $fnoexts.value, true);
             $content.appendChild($exts);
         }
 
@@ -185,15 +188,21 @@ function Printer(cfg, db) {
         );
     }
 
-    function fill_exts($block) {
-        let current = $fexts.value;
+    function fill_exts($block, exts, noext) {
+        exts = exts ? exts.split(',') : [];
 
-        let $ext = tpl.get(tpl.ext);
-        $ext.dataset.ext = current;
-        $ext.textContent = current;
+        let tpl_ext = noext ? tpl.noext : tpl.ext
+        for (let ext of exts) {
+            let $ext = tpl.get(tpl_ext);
+            if (noext)
+                $ext.dataset.noext = ext;
+            else
+                $ext.dataset.ext = ext;
+            $ext.textContent = ext;
 
-        $block.appendChild($ext);
-        $block.appendChild(get_blank()); //nowrap oddities
+            $block.appendChild($ext);
+            $block.appendChild(get_blank()); //nowrap oddities
+        }
     }
 
     function fill_urls($block, sets, page, separator) {
@@ -353,7 +362,7 @@ function Printer(cfg, db) {
                 let total = element[1];
 
                 if (ext == '') // allows detection
-                    ext = cfg.EXTS_EXTENTIONLESS
+                    ext = cfg.EXTS_EXTENSIONLESS
 
                 $ext.dataset.ext = ext;
                 $ext.textContent = ext + ' · ' + total;

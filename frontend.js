@@ -109,7 +109,7 @@
         'gizmondo': 'cdi',
     };
 
-    CONFIG.EXTS_EXTENTIONLESS = '(extensionless)'
+    CONFIG.EXTS_EXTENSIONLESS = '(extensionless)'
 
     function map_exts(exts) {
         let exts_types = {}

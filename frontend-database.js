@@ -151,8 +151,8 @@ class Database {
         return true;
     }
 
-    _is_match_ext(ext, set) {
-        if (!ext)
+    _is_match_ext(exts, set, excludes) {
+        if (!exts || !exts.length)
             return true;
         let inode = set['inode']
 
@@ -164,11 +164,15 @@ class Database {
             return false;
         }
 
-        let cfg = this._cfg;
-        if (ext == cfg.EXTS_EXTENTIONLESS)
-            ext = ''
+        for (let ext of exts) {
+            let found = set_exts.includes(ext);
 
-        return set_exts.includes(ext);
+            // include: must every extension
+            // exclude: must not have any extension
+            if (excludes ? found : !found)
+                return false;
+        }
+        return true;
     }
 
     _get_terms(text) {
@@ -207,12 +211,25 @@ class Database {
         return terms;
     }
 
+    _query_setup_exts(exts) {
+        exts = exts ? exts.split(',') : [];
+
+        // query needs a special flag, but internally these are ''
+        let cfg = this._cfg;
+        exts = exts.map(ext =>
+            ext === cfg.EXTS_EXTENSIONLESS ? '' : ext
+        );
+        return exts
+    }
+
     query_search(q) {
         let cfg = this._cfg;
         let terms = this._get_terms(q.text)
 
         if (q.site && cfg.DB_SYSTEMS.indexOf(q.site) < 0) //!cfg.DB_SYSTEM_CONFIG[q.site])
             q.site = '';
+        q.exts = this._query_setup_exts(q.exts)
+        q.noexts = this._query_setup_exts(q.noexts)
 
         this.subdomains = {};
         this.results = [];
@@ -221,17 +238,19 @@ class Database {
             if (set.disabled)
                 return;
 
+            // check if filters (text, site tag, exts tags) match and set can be used
             let term_ok = this._is_match_terms(terms, set);
             let site_ok = this._is_match_site(q.site, set);
-            let ext_ok = this._is_match_ext(q.ext, set);
+            let ext_ok = this._is_match_ext(q.exts, set, false);
+            let noext_ok = this._is_match_ext(q.noexts, set, true);
 
-            if (term_ok && site_ok && ext_ok) {
+            if (term_ok && site_ok && ext_ok && noext_ok) {
                 this.results.push(set);
             }
 
-            // decide if this set is counted in for system totals in results, depending on current filters
+            // decide if this set is counted in results for system totals, depending on current filters
             // adding site_ok would hide other subdomains
-            let subdomain_ok = q.showRecent || term_ok && ext_ok;
+            let subdomain_ok = q.showRecent || term_ok && ext_ok || term_ok && noext_ok;
 
             if (subdomain_ok) {
                 this._include_subdomain(set);

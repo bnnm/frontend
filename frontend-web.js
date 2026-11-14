@@ -20,6 +20,7 @@ function Web(cfg, db, pt) {
     let $fpage = $form['page'];
     let $fset  = $form['set'];
     let $fexts = $form['exts'];
+    let $fnoexts = $form['noexts'];
     let $fsort = $form['sort'];
 
     let last_target = null;
@@ -52,7 +53,7 @@ function Web(cfg, db, pt) {
 
     // tag, pagination
     $main.addEventListener('click', (event) => {
-        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-sort]'))
+        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-noext], [data-sort]'))
             return;
         enable_effects(event.target);
 
@@ -67,7 +68,7 @@ function Web(cfg, db, pt) {
 
     // middle click
     $main.addEventListener('mousedown', (event) => {
-        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-sort]'))
+        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-noext], [data-sort]'))
             return;
         if (event.button !== 1)
             return;
@@ -120,10 +121,10 @@ function Web(cfg, db, pt) {
 
     // based on browser url
     async function submit(direct_submit) {
-        if ($fexts.value) {
+        if ($fexts.value || $fnoexts.value) {
             await load_main_exts();
         }
-        
+
         // clicking on set icon = only show set, reading from URL = show both
         let set = $fset.value;
         if (!set || direct_submit)
@@ -140,6 +141,7 @@ function Web(cfg, db, pt) {
             fpage: $fpage.value,
             fsite: $fsite.value,
             fexts: $fexts.value,
+            fnoexts: $fnoexts.value,
             fsort: $fsort.value,
         }
         return filters;
@@ -151,7 +153,19 @@ function Web(cfg, db, pt) {
         $fpage.value = filters.fpage;
         $fsite.value = filters.fsite;
         $fexts.value = filters.fexts;
+        $fnoexts.value = filters.fnoexts;
         $fsort.value = filters.fsort;
+    }
+
+    function _toggle_exts(exts, ext) {
+        exts = exts ? exts.split(',') : [];
+        let i = exts.indexOf(ext);
+        if (i >= 0)
+            exts.splice(i, 1);
+        else
+            exts.push(ext);
+
+        return exts.join(',');
     }
 
     function load_filters(target) {
@@ -161,6 +175,7 @@ function Web(cfg, db, pt) {
         $fpath.value = '';
         $fset.value = '';
         //$fexts.value = '';
+        //$fnoexts.value = '';
         //$fsort.value = '';
 
         let site = ds.site;
@@ -184,9 +199,12 @@ function Web(cfg, db, pt) {
 
         let ext = ds.ext;
         if (ext !== undefined) {
-            if (ext === $fexts.value)
-                ext = '';
-            $fexts.value = ext;
+            $fexts.value = _toggle_exts($fexts.value, ext)
+        }
+
+        let noext = ds.noext;
+        if (noext !== undefined) {
+            $fnoexts.value = _toggle_exts($fnoexts.value, noext)
         }
 
         let sort = ds.sort;
@@ -357,7 +375,8 @@ function Web(cfg, db, pt) {
         let q = {
             text: $ftext.value,
             site: $fsite.value,
-            ext: $fexts.value,
+            exts: $fexts.value,
+            noexts: $fnoexts.value,
             sort: $fsort.value,
             showRecent: false,
         }
@@ -366,7 +385,7 @@ function Web(cfg, db, pt) {
             q.showRecent = true;
         }
 
-        if (!q.text && !q.ext) {
+        if (!q.text && !q.exts && !q.noexts) {
             q.showRecent = true;
             q.sort = cfg.DB_SORT_RECENT;
         }
