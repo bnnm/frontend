@@ -7,11 +7,12 @@ var ns_wb = new function() {
 const $_id = (id) => document.getElementById(id);
 
 function Web(cfg, db, pt) {
+    /* global elems; note that subpages generate elems */
     let $stylebtn = $_id('banana-style');
     let $themebtn = $_id('banana-theme');
+    let $ostheme = window.matchMedia('(prefers-color-scheme: dark)');
     let $main = $_id('main');
     let $paths = $_id('paths');
-    let $ostheme = window.matchMedia('(prefers-color-scheme: dark)');
 
     let $form = $_id('searchform');
     let $fpath = $form['path'];
@@ -53,13 +54,27 @@ function Web(cfg, db, pt) {
 
     // tag, pagination
     $main.addEventListener('click', (event) => {
-        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-noext], [data-sort]'))
+        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-sort]'))
             return;
+
         enable_effects(event.target);
+
+        let $exts_exclude = $_id('exts-exclude');
+        console.log($exts_exclude);
+        if ($exts_exclude) {
+            toggle_tag_filter(event.target, $exts_exclude.checked)
+        }
 
         load_filters(event.target);
 
         update_browser_url();
+
+        // prevent submit when multiexts is checked (uses button)
+        let $exts_multi = $_id('exts-multi');
+        if ($exts_multi && $exts_multi.checked) {
+            return;
+        }
+
         submit();
 
         //TODO: dispatchEvent (no validation), onclick, requestSubmit (no safari)
@@ -68,7 +83,7 @@ function Web(cfg, db, pt) {
 
     // middle click
     $main.addEventListener('mousedown', (event) => {
-        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-noext], [data-sort]'))
+        if (!event.target.matches('[data-site], [data-page], [data-set], [data-ext], [data-sort]'))
             return;
         if (event.button !== 1)
             return;
@@ -168,6 +183,16 @@ function Web(cfg, db, pt) {
         return exts.join(',');
     }
 
+    function _remove_exts(exts, ext) {
+        exts = exts ? exts.split(',') : [];
+        let i = exts.indexOf(ext);
+        if (i >= 0) {
+            exts.splice(i, 1);
+        }
+
+        return exts.join(',');
+    }
+
     function load_filters(target) {
         let ds = target.dataset;
 
@@ -199,14 +224,21 @@ function Web(cfg, db, pt) {
 
         let ext = ds.ext;
         if (ext !== undefined) {
-            $fexts.value = _toggle_exts($fexts.value, ext)
+            if (ds.tagExcluded !== undefined) {
+                $fnoexts.value = _toggle_exts($fnoexts.value, ext);
+                $fexts.value = _remove_exts($fexts.value, ext);
+            }
+            else {
+                $fexts.value = _toggle_exts($fexts.value, ext)
+                $fnoexts.value = _remove_exts($fnoexts.value, ext);
+            }
         }
-
+/*
         let noext = ds.noext;
         if (noext !== undefined) {
             $fnoexts.value = _toggle_exts($fnoexts.value, noext)
         }
-
+*/
         let sort = ds.sort;
         if (sort !== undefined) {
             if (sort === $fsort.value)
@@ -301,6 +333,7 @@ function Web(cfg, db, pt) {
         $fpage.value = '';
         $fset.value = '';
         $fexts.value = '';
+        $fnoexts.value = '';
         $fsort.value = '';
 
         if (location.search) {
@@ -544,6 +577,27 @@ function Web(cfg, db, pt) {
         }
     }
 
+    function toggle_tag_filter(target, exclude) {
+        let ds = target.dataset;
+
+        if (exclude) {
+            delete ds.tagIncluded;
+
+            if (ds.tagExcluded === 'true') {
+                ds.tagExcluded = 'false';
+            } else {
+                ds.tagExcluded = 'true';
+            }
+        } else {
+            delete ds.tagExcluded;
+
+            if (ds.tagIncluded === 'true') {
+                ds.tagIncluded = 'false';
+            } else {
+                ds.tagIncluded = 'true';
+            }
+        }
+    }
 }
 
 

@@ -25,7 +25,6 @@ function Templates() {
     this.exts = $_id('tpl-exts');
     this.exts_section = $_id('tpl-exts-section');
     this.ext = $_id('tpl-ext');
-    this.noext = $_id('tpl-noext');
     this.filelist = $_id('tpl-filelist');
     this.filelist_main = $_id('tpl-filelist-main');
     this.filelist_info = $_id('tpl-filelist-info');
@@ -37,9 +36,14 @@ function Templates() {
     this.error_text = $_id('tpl-error-text');
 
     this.get = function(tpl) {
-        let $node = tpl.cloneNode(true);
-        $node.removeAttribute('id');
-        return $node;
+        if (tpl instanceof HTMLTemplateElement) {
+            let $node = tpl.content.firstElementChild.cloneNode(true);
+            return $node;
+        } else {
+            let $node = tpl.cloneNode(true);
+            $node.removeAttribute('id');
+            return $node;
+        }
     }
 }
 
@@ -191,14 +195,12 @@ function Printer(cfg, db) {
     function fill_exts($block, exts, noext) {
         exts = exts ? exts.split(',') : [];
 
-        let tpl_ext = noext ? tpl.noext : tpl.ext
         for (let ext of exts) {
-            let $ext = tpl.get(tpl_ext);
-            if (noext)
-                $ext.dataset.noext = ext;
-            else
-                $ext.dataset.ext = ext;
+            let $ext = tpl.get(tpl.ext);
+            $ext.dataset.ext = ext;
             $ext.textContent = ext;
+            if (noext)
+                $ext.dataset.tagExcluded = 'true';
 
             $block.appendChild($ext);
             $block.appendChild(get_blank()); //nowrap oddities

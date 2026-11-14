@@ -69,14 +69,20 @@
             <span class="sort-date" data-sort="date"></span>
         </div>
 
-        <div id="tpl-path-exts" class="info-extensions">
-            <h2>Extensions in sets</h2>
-        </div>
+        <template id="tpl-path-exts">
+            <div class="info-extensions">
+                <h2>Extensions in sets</h2>
+                <label><input id="exts-multi" type="checkbox"/>Multiselect</label>
+                <label><input id="exts-exclude" type="checkbox"/>Exclude</label>
+                <input type="submit" value="Filter"/>
+            </div>
+        </template>
+
+
         <div id="tpl-exts-section">
             <h2 class="info-section"></h2>
         </div>
         <span id="tpl-ext" class="ext tag" data-ext=""></span>
-        <span id="tpl-noext" class="noext tag" data-noext=""></span>
         <div id="tpl-exts" class="extensions">
             Current extensions:
         </div>

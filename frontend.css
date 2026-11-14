@@ -63,7 +63,6 @@ a:visited { color: #551A8B; }
 /* base web */
 .results { margin: 1em 0 1.3em 0; }
 .systems { margin: 1em 0 1.3em 0; }
-.extensions .noext { border: 1px solid #fd473d; }
 
 #searchform [type=search] {
     min-width: 200px;
@@ -94,6 +93,9 @@ a:visited { color: #551A8B; }
 }
 .tag:hover { outline: 1px solid #b2dcf9; }
 .tag.selected { color:#000; outline: 1px solid red; }
+
+.tag[data-tag-included='true'] { border: 1px solid #8bffa5; }
+.tag[data-tag-excluded='true'] { border: 1px solid #ff9d98; }
 
 .togglables .tag { opacity: 0.5; }
 .togglables .tag.selected { opacity: 1.0; outline: none; }
